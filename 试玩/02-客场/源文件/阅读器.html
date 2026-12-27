@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客场 · 弥城，星期三</title>
+<style>
+:root{color-scheme:light;--paper:#faf9f4;--ink:#1a2b30;--blue:#0d545c;--muted:#526461;--line:#cdd2c9;--tint:#e8efea;--spot:#ae492e}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.65}
+button{font:inherit;color:inherit;background:none;text-align:left;cursor:pointer;border:0;padding:0}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--spot);outline-offset:4px}
+button[disabled]{opacity:.35;pointer-events:none}
+p,h1,h2,h3,ol,dl,dd{margin:0}
+header,main,footer{width:min(100% - 84px,990px);margin:auto}
+header,.stamp,.tools,.choice,.dhead{display:flex;align-items:center}
+header,.dhead{justify-content:space-between}
+header{padding:23px 0 18px;border-bottom:2px solid var(--ink)}
+.stamp{gap:18px}.stamp strong{font:900 27px/1.2 "Microsoft YaHei",sans-serif;letter-spacing:3px}
+.stamp small,.tools button,.eyebrow,.spine,.opts,footer,.ledger strong,.record small{font-size:14px}
+.stamp small{padding-left:17px;border-left:1px solid var(--line);color:var(--muted)}
+.tools{gap:22px}.tools button{color:var(--blue);padding:5px 0}
+.tools button:hover{text-decoration:underline;text-underline-offset:5px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:clamp(46px,6vw,86px);align-items:start;padding:40px 0 22px}
+article:focus{outline:none}
+.eyebrow,.spine,.ledger strong,.record small,.number{font-variant-numeric:tabular-nums}
+.eyebrow{font-weight:600;letter-spacing:1px;color:var(--blue)}
+h1{font-size:clamp(26px,2.4vw,34px);line-height:1.44;letter-spacing:.02em;margin:9px 0 23px;text-wrap:balance}
+.prose{font-size:18px;line-height:1.93;letter-spacing:.01em;overflow-wrap:anywhere}
+.prose p+p,.prose .line+p,.prose p+.line{margin-top:12px}
+.line{display:grid;grid-template-columns:5em 1fr;padding:2px 0}
+.register{width:100%;border-collapse:collapse;margin:20px 0 9px;font-size:clamp(14px,2.7vw,16px);font-variant-numeric:tabular-nums}
+.register th,.register td{width:33.333%;padding:10px 6px;border-block:1px solid var(--line);text-align:center;line-height:1.6}
+.register th{font-weight:600;color:var(--blue)}
+.register th:first-child{text-align:left}
+.register .blank{color:var(--spot);background:#f9f0e6}
+.register .folded{color:var(--muted);font-size:14px}
+.register caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:8px}
+.track{border-left:3px solid var(--blue);background:#eff2ed;padding:12px 15px 12px 16px;line-height:1.8;font-size:.93em}
+.track.sound{border-color:var(--spot);margin-top:3px}
+.track b{color:var(--blue);display:block;letter-spacing:.075em;font-size:14px;margin-bottom:4px}.track.sound b{color:var(--spot)}
+.line b{color:var(--muted);font-size:16px;line-height:2.1}
+p.print{border-left:2px solid var(--blue);padding-left:16px;font-size:.93em;line-height:1.9;color:var(--muted);margin:17px 0 8px;white-space:pre-wrap}
+.choices{margin-top:29px;border-top:1px solid var(--line)}
+.choice{gap:15px;width:100%;min-height:59px;border-bottom:1px solid var(--line);padding:12px 10px 12px 5px;line-height:1.65;color:var(--blue);font-size:17px}
+.choice>span:nth-child(2){flex:1}
+.choice:hover{background:var(--tint)}
+.choice .number{display:block;min-width:23px;font:500 14px Consolas,monospace;color:var(--muted);text-align:center}
+.arrow{font-size:17px;color:var(--blue)}
+.choices.solo,.choices.reprise{border:0}
+.solo .choice{border:1px solid var(--blue);background:var(--blue);color:white;padding:11px 19px;min-height:53px}
+.solo .choice:hover{background:#083e44}.solo .number,.solo .arrow{color:#eefaf3}
+.solo .number{display:none}
+.choices.transport .choice{padding-top:11px;padding-bottom:11px}
+.transport time{font:15px Consolas,monospace;color:var(--muted);margin-right:17px}
+.transport .read time{color:var(--blue)}
+.read .arrow{font-size:13px}
+.side{padding-top:3px;position:sticky;top:28px}
+.spine{letter-spacing:.05em;color:var(--muted);font-weight:600;margin-bottom:12px}
+.side .rule{display:flex;gap:5px;margin:0 0 21px}
+.rule i{height:3px;background:var(--line);flex:1}.rule i.on{background:var(--blue)}.rule i.here{background:var(--spot)}
+.side h2{font-size:16px;line-height:1.67;letter-spacing:.03em;color:var(--ink);margin-bottom:9px}
+.side p,.ledger{font-size:14px;line-height:1.83;color:var(--muted);overflow-wrap:anywhere}
+.ledger{margin-top:19px}
+.ledger div{padding:12px 0;border-top:1px solid var(--line)}
+.ledger strong{display:block;color:var(--blue);letter-spacing:.02em;padding-bottom:2px}
+
+footer{color:var(--muted);padding:7px 0 28px;font-size:13px}
+details{margin-top:27px;padding:14px 19px;background:var(--tint)}
+summary{font-size:16px;cursor:pointer;color:var(--blue);font-weight:600}
+details .ledger{margin-top:10px}
+details .ledger div{display:grid;grid-template-columns:5em 1fr;gap:12px;font-size:15px;color:var(--ink)}
+details .ledger strong{font-size:15px}
+details .ledger div:last-child{padding-bottom:2px}
+.opts{letter-spacing:.05em;color:var(--muted);padding-bottom:11px;border-bottom:1px solid var(--line)}
+dialog{width:min(720px,calc(100vw - 26px));max-height:82vh;overflow:auto;background:var(--paper);color:var(--ink);border:none;padding:0;box-shadow:0 15px 54px #12282730}
+dialog::backdrop{background:#18232988}
+.dhead{position:sticky;top:0;background:var(--paper);padding:15px 25px;border-bottom:1px solid var(--line);gap:25px}
+.dhead h2{font-size:20px}.dhead button{color:var(--blue);padding:6px}
+.dbody{padding:22px 27px 32px}
+.record+.record{border-top:1px solid var(--line);padding-top:21px}
+.record{margin-bottom:24px}
+.record h3{font-size:19px;line-height:1.5;margin:5px 0 15px}
+.record small,.pick{color:var(--blue)}
+.record .prose{font-size:16px}.pick{margin-top:13px;font-size:15px;font-weight:600}
+.error{color:#a42f2a;margin:32px 0}
+@media(max-width:900px){
+ header,main,footer{width:min(100% - 60px,710px)}
+ main{display:block;padding-top:27px}
+ .side{position:static;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+ .side .rule{margin-bottom:13px}
+ .side .spine{display:none}
+ .side h2{display:inline;font-size:14px;margin-right:12px}
+ .side #purpose{display:inline}
+ .side .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 19px}
+ .side .ledger:empty{display:none}
+}
+@media(max-width:600px){
+ header,main,footer{width:calc(100% - 38px)}
+ header{padding:14px 0 12px}
+ .stamp small{display:none}
+ .stamp strong{font-size:22px}
+ .tools{gap:16px}.tools button{font-size:14px}
+ main{padding-top:23px}
+ .eyebrow{font-size:13px}
+ h1{font-size:25px;line-height:1.48;margin:8px 0 18px}
+ .prose{font-size:17px;line-height:1.85}
+ .prose p+p,.prose .line+p,.prose p+.line{margin-top:12px}
+ .line{grid-template-columns:4.3em 1fr}.line b{font-size:15px}
+ .choices{margin-top:22px}
+ .choice{font-size:16px;gap:10px;min-height:58px;padding:11px 3px 11px 0}
+ .choice .number{min-width:18px}
+ .solo .choice{padding:11px 14px}
+ .transport time{display:block;font-size:14px;margin:0 0 2px}
+ .side .ledger{display:block;margin-top:12px}
+ .side .ledger div{padding:8px 0}
+ .side .ledger strong{display:inline;margin-right:10px}
+ details{padding:13px 15px}
+ details .ledger div{display:block}
+ .dhead,.dbody{padding-left:18px;padding-right:18px}
+ .dhead{padding-top:12px;padding-bottom:12px}
+ footer .keys{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="stamp"><strong>客场</strong><small>弥城　星期三</small></div>
+ <nav class="tools" aria-label="阅读工具"><button id="back" disabled>退一步</button><button id="log">回看</button><button id="again">重来</button></nav>
+</header>
+<main>
+ <article tabindex="-1" aria-live="polite"><noscript>用允许 JavaScript 的浏览器打开这个文件即可离线试玩。</noscript></article>
+ <aside class="side" aria-label="随身记录"></aside>
+</main>
+<footer><span class="keys">点选或按数字键　·　</span>进度留在这一页，刷新后从头开始。</footer>
+<dialog aria-labelledby="dialogTitle" id="modal"></dialog>
+<script><!-- INK_RUNTIME --></script>
+<script>
+'use strict';
+const source=<!-- INK_STORY -->;
+const article=document.querySelector('article'),side=document.querySelector('aside'),modal=document.querySelector('#modal'),back=document.querySelector('#back');
+let game, pages=[];
+const node=(tag,cls,txt)=>{
+ const el=document.createElement(tag);if(cls)el.className=cls;
+ if(txt!=null)el.textContent=txt;return el;
+};
+function btn(label,cls,act){
+ const b=node('button',cls,label); b.type='button'; b.addEventListener('click',act); return b;
+}
+function prose(lines){
+ const body=node('div','prose');
+ for(const line of lines){
+  const match=line.match(/^(你|陈越|郝师傅)　+(.+)$/u);
+  const track=line.match(/^(画面|声音)　+(.+)$/u);
+  if(track){
+   const clip=node('p',track[1]==='声音'?'track sound':'track');
+   clip.append(node('b','',track[1]),document.createTextNode(track[2]));body.append(clip);
+  }else if(match){
+   const row=node('p','line');
+   row.append(node('b','',match[1]),node('span','',match[2]));body.append(row);
+  }else{
+   const special=/^(《我们的星期三》|十七号镜　|南场。包场第一天|爱干净，)/u.test(line);
+   body.append(node('p',special?'print':'',line));
+  }
+ }
+ return body;
+}
+function facts(list){
+ const box=node('div','ledger');
+ for(const [key,value] of list){
+  const pair=node('div');pair.append(node('strong','',key),document.createTextNode(value));box.append(pair);
+ }
+ return box;
+}
+function register(table){
+ const grid=node('table','register');
+ grid.append(node('caption','','去年　·　南场值班和借机记录'));
+ const heading=grid.createTHead().insertRow();
+ for(const title of ['南场','转光签到','借摄像机']){
+  const h=node('th','',title);h.scope='col';heading.append(h);
+ }
+ const body=grid.createTBody();
+ for(const [when,checked,keeper,borrower] of [['春季首轮',table.spring,'马师傅','你'],['杯赛决赛',table.winter,'陈越','空白']]){
+  const tr=body.insertRow(), rowHead=node('th','',when);rowHead.scope='row';tr.append(rowHead);
+  if(!checked){const cell=node('td','folded','还没翻到这一页');cell.colSpan=2;tr.append(cell);continue}
+  for(const value of [keeper,borrower])tr.append(node('td',value==='空白'||value==='马师傅'?'blank':'',value));
+ }
+ return grid;
+}
+function next(){
+ const tags=new Set(),lines=[],result=[];
+ while(game.canContinue){
+  const s=game.Continue().trim(); for(const tag of game.currentTags)tags.add(tag.trim());
+  const entry=s.match(/^【(.+?)】(.+)/u);
+  if(entry)result.push([entry[1],entry[2]]);else if(s)lines.push(s);
+ }
+ const find=prefix=>[...tags].find(t=>t.startsWith(prefix))?.slice(prefix.length);
+ const [part,place,title]=find('scene ').split('｜');
+ pages.push({part:Number(part),place,title,lines,result,key:find('key '),register:tags.has('register')?{spring:game.variablesState.injury,winter:game.variablesState.winter}:null,tape:tags.has('tape'),workprint:tags.has('workprint'),choices:game.currentChoices.map(c=>c.text),state:game.state.ToJson()});
+ render();
+}
+function choose(i){
+ const current=pages.at(-1);if(!current||!current.choices[i])return;
+ current.selected=current.choices[i];game.ChooseChoiceIndex(i);next();
+}
+function restore(pos){
+ if(pos<0||pos>=pages.length)return;
+ pages.length=pos+1;const page=pages[pos];delete page.selected;
+ game.state.LoadJson(page.state);render();
+}
+function start(){
+ game=new inkjs.Story(source); pages=[];next();
+}
+function notes(page){
+ const v=game.variablesState;
+ let [phase,title,purpose]=[
+  ['南场','最后一脚','你罚球，陈越守门。你们在南场踢了快三年。'],
+  ['四年后','陈越找你帮忙','你在镜厂宣传科剪片子。四年前的原带还在你手里。'],
+  ['回到现场','找出他何时不能走','在场边活动不扣时间。选定去等最后一拨客人，才会到四点四十。'],
+  ['最后一班','十七号配光箱','两声铃后拉绳，相馆借光八秒。五点收光，五点半开会。'],
+  ['小剧场','厂里的片子','核对补休，还得决定怎么处理以前那六秒钟。'],
+  ['散会后','下一次见面','现在可以自己选每周休哪半天。你通常留在周五，和开夜车的妹妹吃午饭。'],
+  ['一个月后','这一趟结束了','可以回到之前的几个时刻，留下更早的决定，看看另一条路。']
+ ][page.part];
+ if(page.key==='personal'){title='你也接过班';purpose='这张表只管你自己的假。上一个人的那笔已经结清。'}
+ if(page.register){phase="放映室";title="两个星期三";purpose="只有当班的人才在转光簿上签字。你每次从厂里借机器，都要在另一本上留名。"}
+ if(page.workprint){phase="放映室";title="两条轨道";purpose="可以随时换一段，再从头试放。你和陈越都同意，片子才送去公放。"}
+ side.replaceChildren(node('div','spine',phase));
+ const progress=node('div','rule');progress.setAttribute('aria-hidden','true');
+ for(let i=0;i<7;i++)progress.append(node('i',i<page.part?'on':i===page.part?'here':''));
+ const p=node('p','',purpose);p.id='purpose';
+ side.append(progress,node('h2','',title),p);
+ const records=[];
+ if(page.part===0&&v.shot)records.push(['那脚点球',v.shot===2?'陈越扑到了球，冰棍归你请。':'球进了，陈越请客。']);
+ if(page.workprint){
+  records.push(['画面',['还没选','冰棍和笑脸','拉闸的手','空门和鸟'][v.imageRoll]],['声音',['还没选','完整问答','倒贴钱我都来','铃声和人声','郝师傅喊人'][v.audioRoll]]);
+ }else if(page.part>=2&&page.part<=4){
+  if(v.hand)records.push(['原带 14:06','铃响后，他伸手拉了绳。']);
+  if(v.voice)records.push(['原带 14:13','他说愿意倒贴钱来踢球。']);
+  if(v.after)records.push(['原带 14:26','包场第一天，陈越被叫了回来。']);
+  if(v.contract)records.push(['相馆的票据','三处都在合同上。有交班规定和生效日期。']);
+  if(v.paper)records.push(['今天的记录',v.letgo?'摘牌申请没有通过。':v.bell===4?'调度说要等到五点。':'漏接单上有你的名字。']);
+  if(!records.length&&page.part===2)records.push(['工会 17:30','班数对得上。双方对这四年里等铃的时间有分歧。']);
+ }
+ if(page.part===5&&!page.register)records.push(['陈越的补休',['还没获批。','先核准四小时。','四年，七百零四小时。'][v.verdict]]);
+ if(page.part===5&&!page.register&&v.myLeave)records.push(['你的假',['','补在了这个周五。','下周多出一个下午。','你没报自己的替班。'][v.myLeave]]);
+ if(page.part===6)records.push(['回看','可以翻查刚才读过的对白和每一次选择。']);
+ side.append(facts(records));
+}
+function action(box,i,label,act,read=false){
+ const b=btn('','choice'+(read?' read':''),act);
+ const cap=node('span');
+ const time=label.match(/^([0-9]{2}:[0-9]{2}:[0-9]{2})　+(.+)$/u);
+ if(time)cap.append(node('time','',time[1]),document.createTextNode(time[2]));else cap.textContent=label;
+ b.setAttribute('aria-label',label);b.append(node('span','number',String(i+1)),cap,node('span','arrow',read?'看过':'→'));box.append(b);
+}
+function render(){
+ const page=pages.at(-1);
+ const transport=page.choices.some(c=>/^14:/.test(c));
+ const box=node('div','choices'+(page.choices.length===1?' solo':'')+(transport?' transport':''));
+ article.replaceChildren(node('div','eyebrow',page.place),node('h1','',page.title),prose(page.lines));
+ if(page.register)article.append(register(page.register));
+ if(page.result.length){
+  const det=node('details');det.open=true;
+  det.append(node('summary','','这次改变了什么'),facts(page.result));article.append(det);
+  box.classList.add('reprise');box.append(node('p','opts','再走一回'));
+  let i=0;
+  for(const [key,label] of [['road','回到电车站，换一句话'],['book','回到器材柜，看看两份记录'],['personal','回到散会时，重填自己的假条'],['hall','回到小剧场，重新作证'],['shift','回到四点四十，重选是否替班'],['ground','从原带还没看时查起']]){
+   const pos=pages.findIndex(p=>p.key===key);
+   if(pos>=0)action(box,i++,label,()=>restore(pos));
+  }
+  action(box,i,'回到四年前，重罚那一脚',start);
+ }else{
+  const v=game.variablesState,seen=[v.hand,v.crowd,v.voice,v.after];
+  page.choices.forEach((label,i)=>action(box,i,label,()=>choose(i),page.tape&&transport&&seen[i]));
+ }
+ article.append(box);notes(page);back.disabled=pages.length<2;
+ article.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function openBox(title){
+ const head=node('div','dhead'),h=node('h2','',title),body=node('div','dbody');
+ h.id='dialogTitle';head.append(h,btn('关闭','',()=>modal.close()));
+ modal.replaceChildren(head,body);modal.showModal();modal.scrollTop=0;return body;
+}
+document.querySelector('#log').addEventListener('click',()=>{
+ const body=openBox('一路回看');
+ for(const p of pages){
+  const entry=node('section','record');
+  entry.append(node('small','',p.place),node('h3','',p.title),prose(p.lines));
+  if(p.register)entry.append(register(p.register));
+  if(p.selected)entry.append(node('p','pick','你选了　'+p.selected));
+  body.append(entry);
+ }
+});
+document.querySelector('#again').addEventListener('click',()=>{
+ const body=openBox('从头开始？');
+ body.append(node('p','','会清掉这一次的选择，回到四年前的罚球点。'));
+ const row=node('div','choices');action(row,0,'接着玩',()=>modal.close());action(row,1,'重新开始',()=>{modal.close();start()});
+ body.append(row);
+});
+back.addEventListener('click',()=>restore(pages.length-2));
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.repeat||e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;
+ if(/^[1-9]$/.test(e.key))article.querySelectorAll('.choice')[Number(e.key)-1]?.click();
+});
+start();
+</script>
+</body>
+</html>

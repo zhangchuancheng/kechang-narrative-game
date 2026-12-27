@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>妈，先别吃蒜 · 第二版</title>
+<style>
+:root{--paper:#f8f5ec;--ink:#292822;--faint:#716b60;--rule:#dcd4c3;--red:#91372a;--leaf:#3b5e50;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+button{font:inherit;cursor:pointer;background:transparent;border:0;color:inherit}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+button:disabled{cursor:default}
+main{width:min(1050px,91%);margin:auto;padding:clamp(20px,5vh,60px) 0}
+header,nav,.between,.meta{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-bottom:18px;border-bottom:1px solid var(--ink);flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif)}
+h1{font-size:clamp(21px,2.6vw,29px);font-weight:700;letter-spacing:.08em}
+.kicker{font-size:13px;letter-spacing:.14em;color:var(--red)}
+.brand{display:flex;align-items:center;gap:18px}
+.brand small{color:var(--faint);font-size:13px;letter-spacing:.15em;border-left:1px solid var(--rule);padding-left:19px}
+nav button,.back{padding:5px 0;color:var(--faint);font-size:14px;border-bottom:1px solid transparent}
+.back{margin-top:9px}.meta .back{margin-top:0}nav button:hover,.back:hover{color:var(--red);border-color:currentColor}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(50px,7vw,100px);margin-top:clamp(28px,5vh,58px)}
+article:focus{outline:none}
+.meta{margin-bottom:14px;min-height:28px}
+h2{font-size:clamp(24px,3.1vw,34px);font-weight:700;line-height:1.48;letter-spacing:.05em;text-wrap:balance}
+.prose{font-family:var(--serif);font-size:clamp(17px,1.65vw,19px);line-height:1.96;letter-spacing:.028em;margin:20px 0 28px}
+.prose p+p{margin-top:12px}
+
+.choices{display:grid;gap:9px}
+.choice{text-align:left;display:flex;gap:17px;align-items:center;font-size:16px;line-height:1.65;padding:13px 15px;border:1px solid var(--rule);background:#fffdf65e;transition:background .12s}
+.choice .num{font:italic 17px Georgia,serif;color:var(--red);flex:none}
+.choice .arr{margin-left:auto;color:var(--red)}
+.choice small{font-size:13px;display:block;color:var(--faint);margin-top:2px}
+.choice.primary{border-color:var(--leaf);color:#fffdf5;background:var(--leaf)}
+.choice.primary .num,.choice.primary .arr{color:inherit}
+.choice.primary small{color:#e5eee6}
+.prose p{text-wrap:pretty}
+@media(min-width:801px) and (max-height:810px){
+ main{padding:24px 0}header{padding-bottom:12px}
+ .layout{margin-top:24px}.prose{line-height:1.8;margin:14px 0 20px;font-size:18px}
+ .prose p+p{margin-top:9px}.meta{margin-bottom:8px}
+ .choice{padding:10px 13px}.asect{padding:13px 0}
+}
+@media(hover:hover){.choice:hover{background:#f3e8d9;border-color:#b57864}.choice.primary:hover{background:#2b493d}}
+.note{font-size:13px;color:var(--faint);margin:13px 0;line-height:1.75}
+aside{font-size:14px}
+.asect{padding:19px 0;border-top:1px solid var(--rule)}
+.asect:first-child{border-top:3px double var(--red);padding-top:14px}
+.asect h3{font-size:18px;letter-spacing:.1em;margin-bottom:12px;color:var(--red)}
+.step{display:flex;gap:13px;color:var(--faint);align-items:center;line-height:2.25}
+.step strong{font-weight:400;color:var(--ink)}
+.step i{display:block;width:7px;height:7px;border-radius:50%;border:1px solid currentColor}
+.step.today{font-weight:700;color:var(--red)}
+.today i,.done i{background:currentColor}
+.step .doneText{margin-left:auto;letter-spacing:.15em;font-size:12px}
+.item{display:flex;gap:12px;align-items:baseline;margin-top:9px}
+.item b{font-weight:500;min-width:3em;color:var(--leaf)}
+.item span,.asideText{font-size:13px;color:var(--faint);line-height:1.86}
+.asideText+.asideText{margin-top:9px}
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:25px 29px;width:min(580px,91vw);max-height:84dvh}
+dialog::backdrop{background:#19161169}
+dialog .bar{position:sticky;top:-25px;background:var(--paper);padding:12px 0;border-bottom:1px solid var(--rule)}
+.entry{font:17px/1.85 var(--serif);border-bottom:1px solid var(--rule);padding:20px 0}
+.entry p{margin-top:9px}
+.entry strong{font:14px/1.6 var(--sans);color:var(--red)}
+.modal-buttons{display:flex;gap:18px;margin-top:25px;align-items:center}
+@media(max-width:800px){
+ .layout{display:flex;flex-direction:column;gap:22px;margin-top:20px}main{max-width:650px}
+ header{gap:10px;padding-bottom:12px}.brand small{display:none}
+ .choice{padding:12px 11px;gap:12px}.prose{margin:15px 0 21px;line-height:1.87}
+ aside{display:grid;grid-template-columns:1fr 1.25fr;gap:17px}
+ .asect:last-child{grid-column:1/-1}.asect{padding:12px 0 0}.step{gap:7px}
+ .item{display:block;margin-top:5px}.item b{font-size:13px;margin-right:8px}.doneText{display:none}
+}
+@media(max-width:370px){nav{gap:10px}nav button{font-size:13px}h1{font-size:19px}}
+main{padding-top:clamp(20px,4vh,44px)}.layout{margin-top:clamp(20px,4vh,38px)}
+.prose{font-family:var(--sans);font-size:clamp(16px,1.48vw,18px);line-height:1.88;letter-spacing:.01em}
+.prose p+p{margin-top:10px}.prose .msg{display:flex;gap:14px;line-height:1.72;padding:5px 12px;background:#ecefe6;border-left:3px solid #8eaa94;margin-top:2px}
+.msg b{flex-shrink:0;color:var(--leaf);font-size:.9em;font-weight:600}
+.choices{margin-top:16px}.choice{padding:11px 14px}.choice .num{font-style:normal;font-size:15px}
+.asect{padding:16px 0}.asideText{font-size:14px;line-height:1.8;color:#5b574f}
+.reasons{margin-top:22px;border-top:2px solid var(--leaf);padding:13px 0 0}
+.reasons h3{font-size:19px;color:var(--leaf);margin-bottom:11px}
+.fact{display:grid;grid-template-columns:85px 1fr;gap:15px;border-top:1px solid var(--rule);padding:10px 0;line-height:1.78;font-size:15px}
+.fact b{color:var(--leaf);font-weight:600}.fact p+p{margin-top:4px}
+.last{font-size:14px;color:var(--faint)}.last span{color:var(--red)}
+.entry{font-family:var(--sans);font-size:16px}
+@media(max-width:800px){
+ .layout{margin-top:19px}.prose{line-height:1.8;font-size:16.5px}.prose p+p{margin-top:9px}
+ .fact{grid-template-columns:1fr;gap:2px}.asect{padding-top:10px}.choice{font-size:15.5px}.msg b{font-size:14px}
+}
+@media(min-width:801px) and (max-height:800px){main{padding-top:18px}.prose{margin:13px 0 18px;line-height:1.72;font-size:17px}.prose p+p{margin-top:8px}.layout{margin-top:20px}.choice{padding:9px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><h1>妈，先别吃蒜</h1><small>婚礼 · 第二版</small></div>
+ <nav aria-label="场外操作"><button id="log">翻看前文</button><button id="reset">重新入席</button></nav>
+</header>
+<div class="layout">
+ <article tabindex="-1" id="page" aria-live="polite"></article>
+ <aside id="side" aria-label="进度与已知线索"></aside>
+</div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script>
+<!-- INK_RUNTIME -->
+</script>
+<script id="wedding" type="application/json"><!-- INK_STORY --></script>
+<script>
+'use strict';
+const source=JSON.parse(document.getElementById('wedding').textContent);
+const story=document.querySelector('#page'),side=document.querySelector('#side'),modal=document.querySelector('#dialog');
+const chapters=['婚礼上的破绽','谁换了梨核','酒店门口','第一晚','三个月后'];
+let game,historyPages,now,previous,checkpoints;
+function node(tag,cls,txt){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(txt!==undefined)el.textContent=txt;
+ return el;
+}
+
+function button(title,cls,fn){
+ const b=node('button',cls,title);b.type='button';b.addEventListener('click',fn);return b;
+}
+
+function words(lines,cls='prose'){
+ const box=node('div',cls);
+ for(const text of lines){
+  const msg=text.match(/^(妈|姐)　　(.+)/u);
+  if(msg){
+   const line=node('p','msg');line.append(node('b','',msg[1]),node('span','',msg[2]));box.append(line);
+  }else box.append(node('p','',text));
+ }
+ return box;
+}
+function newGame(){
+ game=new inkjs.Story(source);
+ historyPages=[];checkpoints={};previous=null;
+ readPage();
+}
+function readPage(){
+ const lines=[],tags=new Set(),facts=[];
+ while(game.canContinue){
+  const line=game.Continue().trim();
+  for(const tag of game.currentTags)tags.add(tag);
+  const fact=line.match(/^【(.+?)】(.+)/u);
+  if(fact)facts.push([fact[1],fact[2]]);
+  else if(line)lines.push(line);
+ }
+ const raw=[...tags].find(t=>t.startsWith('scene '));
+ const [part,place,title]=raw.slice(6).split('｜');
+ now={part:Number(part),place,title,lines,facts,options:game.currentChoices.map(c=>c.text)};
+ historyPages.push(now);
+ if(tags.has('choice') || tags.has('night')){
+  const key=tags.has('choice')?'door':'night';
+  checkpoints[key]={state:game.state.ToJson(),size:historyPages.length};
+ }
+ draw();
+}
+function choose(index){
+ if(index<0 || index>=now.options.length)return;
+ now.selected=now.options[index];
+ game.ChooseChoiceIndex(index);
+ readPage();
+}
+function restore(which){
+ previous=now;
+ const point=checkpoints[which];
+ game.state.LoadJson(point.state);
+ historyPages.length=point.size;
+ now=historyPages.at(-1);
+ delete now.selected;
+ if(which==='door')delete checkpoints.night;
+ draw();
+}
+function sidePanel(){
+ const vars=game.variablesState;
+ function section(label,lines){
+  const sec=node('section','asect');sec.append(node('h3','',label));
+  for(const line of lines)sec.append(node('p','asideText',line));
+  side.append(sec);return sec;
+ }
+ side.replaceChildren();
+ const progress=section('今天的事',[]);
+ chapters.forEach((label,i)=>{
+  const row=node('div','step '+(i===now.part?'today':i<now.part?'done':''));
+  row.append(node('i'),node('span','',label));
+  if(i===now.part)row.append(node('span','doneText',now.facts.length?'完':'此刻'));
+  progress.append(row);
+ });
+ const task=[
+  '查清刚才敲的那枚核是怎么回事。',
+  '在婚宴结束前，把姐和妈的话都听完。',
+  '真核在你手里。车开之前，决定把它给谁。',
+  '到了平时报平安的时间。看看今晚家里有什么不同。',
+  '回家给妈过生日。还记得她在婚礼上吃的那口蒜吗？'
+ ];
+ section(now.facts.length?'故事结束':'眼下',[now.facts.length?'下方可以回到酒店门口或第一晚。再走到结局，就能对照上次的结果。':task[now.part]]);
+ const notes=[];
+ if(now.part<2)notes.push('合口梨只传味道。梨核一碎，两个人的联系就永久断了。');
+ if(now.part>=2){
+  if(vars.outcome===0)notes.push(vars.promise?'你答应过，散席就把核还给姐。':'你没答应把梨核给谁。');
+  else notes.push(['','妈敲碎了真核。','真核在姐姐手里。','真核在妈手里。'][vars.outcome]);
+  if(vars.spare)notes.push('陶阿姨拿到了新钥匙。');
+  if(vars.talked&&vars.outcome===0)notes.push('她们同意可以先试试取消每晚报平安。');
+ }
+ section(now.part<2?'那只梨':'你做过的事',notes);
+}
+function consequences(){
+ const box=node('section','reasons');
+ box.append(node('h3','',previous?'这次和上次，哪里变了':'你的选择改变了什么'));
+ now.facts.forEach(([key,text],i)=>{
+  const row=node('div','fact'),value=node('div');
+  row.append(node('b','',key),value);
+  value.append(node('p','',text));
+  if(previous){
+   const old=previous.facts[i];
+   if(old&&old[1]!==text){
+    const p=node('p','last');p.append(node('span','','上次　'),document.createTextNode(old[1]));value.append(p);
+   }else value.append(node('p','last','与上次相同'));
+  }
+  box.append(row);
+ });
+ return box;
+}
+function draw(){
+ story.replaceChildren();
+ const meta=node('div','meta');
+ meta.append(node('span','kicker',now.place),node('span','note','0'+(now.part+1)+' / 05'));
+ story.append(meta,node('h2','',now.title),words(now.lines));
+ const box=node('div','choices');
+ const add=(label,fn,desc='',strong=false)=>{
+  const b=button('','choice'+(strong?' primary':''),fn),copy=node('span','',label);
+  if(desc)copy.append(node('small','',desc));
+  b.append(node('span','num',String(box.children.length+1).padStart(2,'0')),copy,node('span','arr','→'));
+  b.setAttribute('aria-label',label);box.append(b);
+ };
+ if(now.facts.length){
+  story.append(consequences());
+  add('回到酒店门口',()=>restore('door'),'保留婚宴里的经历，重新决定把梨核交给谁。',true);
+  add('只重选第一晚',()=>restore('night'),'保留梨核的去向，只换当晚的做法。');
+  add('从婚礼开始',newGame);
+ }else{
+  if(now.part===2&&now.place.includes('14:20')&&now.options.length>1)story.append(node('p','note','可以先办完别的事，再去酒店门口。'));
+  now.options.forEach((label,i)=>add(label,()=>choose(i),'',now.options.length===1));
+ }
+ story.append(box);sidePanel();story.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function dialog(title){
+ modal.replaceChildren();
+ const bar=node('div','bar between'),h=node('h3','',title);
+ h.id='dialogTitle';bar.append(h,button('关闭','back',()=>modal.close()));modal.append(bar);
+}
+document.querySelector('#log').onclick=()=>{
+ dialog('这一路发生的事');
+ for(const page of historyPages){
+  const section=node('section','entry');
+  section.append(node('strong','',page.title),words(page.lines,'lines'));
+  if(page.selected)section.append(node('p','kicker','你选了　'+page.selected));
+  modal.append(section);
+ }
+ modal.showModal();modal.scrollTop=0;
+};
+document.querySelector('#reset').onclick=()=>{
+ dialog('重新入席？');
+ modal.append(node('p','note','会清除这次的选择和前文，回到婚礼现场。'));
+ const actions=node('div','modal-buttons');
+ actions.append(button('接着玩','back',()=>modal.close()),button('从头开始','choice primary',()=>{modal.close();newGame()}));
+ modal.append(actions);modal.showModal();modal.scrollTop=0;
+};
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(/^[1-5]$/.test(e.key))story.querySelectorAll('.choice')[Number(e.key)-1]?.click();
+});
+newGame();
+</script>
+</body>
+</html>

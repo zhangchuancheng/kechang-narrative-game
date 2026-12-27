@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>妈，先别吃蒜 · 苦根谷</title>
+<style>
+:root{--paper:#f8f5ec;--ink:#292822;--faint:#716b60;--rule:#dcd4c3;--red:#91372a;--leaf:#3b5e50;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+button{font:inherit;cursor:pointer;background:transparent;border:0;color:inherit}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+button:disabled{cursor:default}
+main{width:min(1050px,91%);margin:auto;padding:clamp(20px,5vh,60px) 0}
+header,nav,.between,.meta{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-bottom:18px;border-bottom:1px solid var(--ink);flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif)}
+h1{font-size:clamp(21px,2.6vw,29px);font-weight:700;letter-spacing:.08em}
+.kicker{font-size:13px;letter-spacing:.14em;color:var(--red)}
+.brand{display:flex;align-items:center;gap:18px}
+.brand small{color:var(--faint);font-size:13px;letter-spacing:.15em;border-left:1px solid var(--rule);padding-left:19px}
+nav button,.back{padding:5px 0;color:var(--faint);font-size:14px;border-bottom:1px solid transparent}
+.back{margin-top:9px}.meta .back{margin-top:0}nav button:hover,.back:hover{color:var(--red);border-color:currentColor}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(50px,7vw,100px);margin-top:clamp(28px,5vh,58px)}
+article:focus{outline:none}
+.meta{margin-bottom:14px;min-height:28px}
+h2{font-size:clamp(24px,3.1vw,34px);font-weight:700;line-height:1.48;letter-spacing:.05em;text-wrap:balance}
+.prose{font-family:var(--serif);font-size:clamp(17px,1.65vw,19px);line-height:1.96;letter-spacing:.028em;margin:20px 0 28px}
+.prose p+p{margin-top:12px}
+
+.choices{display:grid;gap:9px}
+.choice{text-align:left;display:flex;gap:17px;align-items:center;font-size:16px;line-height:1.65;padding:13px 15px;border:1px solid var(--rule);background:#fffdf65e;transition:background .12s}
+.choice .num{font:italic 17px Georgia,serif;color:var(--red);flex:none}
+.choice .arr{margin-left:auto;color:var(--red)}
+.choice small{font-size:13px;display:block;color:var(--faint);margin-top:2px}
+.choice.primary{border-color:var(--leaf);color:#fffdf5;background:var(--leaf)}
+.choice.primary .num,.choice.primary .arr{color:inherit}
+.choice.primary small{color:#e5eee6}
+.prose p{text-wrap:pretty}
+@media(min-width:801px) and (max-height:810px){
+ main{padding:24px 0}header{padding-bottom:12px}
+ .layout{margin-top:24px}.prose{line-height:1.8;margin:14px 0 20px;font-size:18px}
+ .prose p+p{margin-top:9px}.meta{margin-bottom:8px}
+ .choice{padding:10px 13px}.asect{padding:13px 0}
+}
+@media(hover:hover){.choice:hover{background:#f3e8d9;border-color:#b57864}.choice.primary:hover{background:#2b493d}}
+.note{font-size:13px;color:var(--faint);margin:13px 0;line-height:1.75}
+aside{font-size:14px}
+.asect{padding:19px 0;border-top:1px solid var(--rule)}
+.asect:first-child{border-top:3px double var(--red);padding-top:14px}
+.asect h3{font-size:18px;letter-spacing:.1em;margin-bottom:12px;color:var(--red)}
+.step{display:flex;gap:13px;color:var(--faint);align-items:center;line-height:2.25}
+.step strong{font-weight:400;color:var(--ink)}
+.step i{display:block;width:7px;height:7px;border-radius:50%;border:1px solid currentColor}
+.step.today{font-weight:700;color:var(--red)}
+.today i,.done i{background:currentColor}
+.step .doneText{margin-left:auto;letter-spacing:.15em;font-size:12px}
+.item{display:flex;gap:12px;align-items:baseline;margin-top:9px}
+.item b{font-weight:500;min-width:3em;color:var(--leaf)}
+.item span,.asideText{font-size:13px;color:var(--faint);line-height:1.86}
+.asideText+.asideText{margin-top:9px}
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:25px 29px;width:min(580px,91vw);max-height:84dvh}
+dialog::backdrop{background:#19161169}
+dialog .bar{position:sticky;top:-25px;background:var(--paper);padding:12px 0;border-bottom:1px solid var(--rule)}
+.entry{font:17px/1.85 var(--serif);border-bottom:1px solid var(--rule);padding:20px 0}
+.entry p{margin-top:9px}
+.entry strong{font:14px/1.6 var(--sans);color:var(--red)}
+.modal-buttons{display:flex;gap:18px;margin-top:25px;align-items:center}
+@media(max-width:800px){
+ .layout{display:flex;flex-direction:column;gap:22px;margin-top:20px}main{max-width:650px}
+ header{gap:10px;padding-bottom:12px}.brand small{display:none}
+ .choice{padding:12px 11px;gap:12px}.prose{margin:15px 0 21px;line-height:1.87}
+ aside{display:grid;grid-template-columns:1fr 1.25fr;gap:17px}
+ .asect:last-child{grid-column:1/-1}.asect{padding:12px 0 0}.step{gap:7px}
+ .item{display:block;margin-top:5px}.item b{font-size:13px;margin-right:8px}.doneText{display:none}
+}
+@media(max-width:370px){nav{gap:10px}nav button{font-size:13px}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><h1>妈，先别吃蒜</h1><small>苦根谷 · 白榆街</small></div>
+ <nav aria-label="场外操作"><button id="log">翻看前文</button><button id="reset">重新入席</button></nav>
+</header>
+<div class="layout">
+ <article tabindex="-1" id="page" aria-live="polite"></article>
+ <aside id="side" aria-label="婚宴与习俗"></aside>
+</div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script>
+'use strict';
+// 离线小剧场。席次只在落下一个实质行动时推进。所有叙事后果均由行动次序和落锤对象确定。
+const courses=['青梅','头锅卤汤','紫皮新蒜'];
+const seats={
+ sister:['阿蝉','新娘席','你姐把筷子横过来，替桌上两只摔跤的甲虫画了道界。'],
+ mother:['妈','后门的矮凳','婚宴给她排了上席。她说那儿椅背上刻了八个仙人，个个都硌腰。'],
+ groom:['九斤','长案边','你姐夫正往一条长凳的短腿下塞纸。你认出他写给礼婆的谢词，只剩“多子”还露在外头。']
+};
+const openScene=[
+ '你姐出嫁这天，你收到了两枚假梨核。',
+ '妈塞给你一枚，沾着油。“待会儿敲这个。真的，留给我。”',
+ '阿蝉在桌子底下又塞来一枚，尖上有个针眼。“别告诉妈。真的还我。”',
+ '真的那枚缠着红线。七年前她俩分吃了一只合口梨，从那以后，一个人吃什么，另一个人嘴里也有味道。',
+ '三道菜后，该你这个家里最小的当众敲核。同样的两个人一辈子只能合口一次。'
+];
+const story=document.querySelector('#page'), side=document.querySelector('#side'), modal=document.querySelector('#dialog');
+let state;
+function start(){
+ state={actions:[],wind:null,phase:'hall',room:null,log:[{title:'开席前',body:openScene}],strike:null,reply:null};
+ render();
+}
+const has=id=>state.actions.includes(id);
+const soup=()=>has('soupS')||has('soupM');
+
+const act=(id,label,text,extra='')=>({id,label,text,extra});
+const names={sister:'阿蝉',mother:'妈',groom:'九斤'};
+function roomStory(room){
+ let detail;
+ const round=state.actions.length;
+ if(room==='sister'){
+  detail=has('tellS')?'她把那枚油核叫作“掌柜的算盘珠”。她自己那枚倒没起名。':
+   has('whyS')?'阿蝉把掌心摊给你看。上头已经没有那枚梨核，针眼却在她手指上留下了一个红点。':
+   '“再来一局。”她替翻了肚皮的那只翻回来。“我押了半块糖呢。”';
+  if(round===2&&has('soupM'))detail='她在啃白馒头。你问味道怎么样。“现在这半个，比刚才那个淡些。”';
+ }else if(room==='mother'){
+  detail=has('whyM')?'你在她围裙上看到一只没绣完的烧鸡。她老说这是凤凰。':
+   has('tellM')?'她把头发放下来，又盘回去。簪子尖上沾着刚才从你姐那枚核眼里剔出来的红线。':
+   '她把一副枣木假牙装进茶杯。“尝汤前得摘。上回害我少放了两勺糖。”';
+  if(soup())detail='她低着头往手背上写字。第一行是八角，第二行是四个很小的问号。';
+ }else{
+  detail=has('tellG')?'他抬头看了眼你姐，又看了眼她裙子底下那双穿去跑山的鞋。“我媳妇儿真是什么都带齐了。”':
+   '他的梨核在第一桌就敲了。他爹立刻溜出去抽了一锅烟。老爷子对外说戒了七年。';
+  if(has('soupG'))detail='他舀了一勺水，把那口小锅冲得干干净净。凳子还是晃。';
+ }
+ return [seats[room][2],detail];
+}
+function talk(room){
+ const options=[];
+ if(room==='sister'){
+  options.push(act('whyS','“你要那枚活核做什么？”',[
+   '“过了秃山就没有卖甜食的了。我在那边给驮兽钉蹄子，第一年下雪，吃了五十天的咸面糊。”',
+   '“中间有一天，嘴里突然一甜。是妈在家吃着糖炒栗子。”',
+   '她拿筷子蘸了点水，在桌上写了个五。',
+   '“我托人带信回来，叫她再吃五颗。送信的走了十二天。她收到那天，正在给人办丧事。我半夜甜醒了。”'
+  ]));
+  options.push(act('tellS','把妈塞给你的油核拿给她看。',[
+   '“我就知道她也舍不得。”她笑到一半，凑近闻了闻那枚核。',
+   '“等等。她是不是还惦记着九斤家那锅卤？”',
+   soup()?'“刚才那口怕是够她琢磨半个月了。”':'她看了一眼长案。“老爷子一年就让新媳妇尝一回头锅。”',
+   '她把油核给你。“你要是想把真的还给她，先问问她，往后我想断的时候，她肯不肯交出来。”'
+  ]));
+  if(has('tellM')||has('tellG'))options.push(act('askS','“要是没人催，今天你自己会敲吗？”',[
+   '她终于把两只甲虫放回墙根。那只没翻肚皮的径直钻进了土里。',
+   '“我在外头想她的时候，恨不得再长张嘴。我在家跟她生气，想吃点苦的，她就给我往里添糖。”',
+   '“等我真有一天想好了，我有手。你把锤子也给我。”'
+  ]));
+ }else if(room==='mother'){
+  options.push(act('whyM','“你是真舍不得她，还是想尝九斤家的卤？”',[
+   '“轮得着你看不起一锅卤？当年你姐出去学手艺，咱家那口锅连滚了四天，才挣出一把钉蹄钳。”',
+   '她给你看租来的摊位。就在九斤家斜对面，三个月的钱，已经付了。',
+   '“我先尝出底味，回来改一改。明年你也有钱出去学了。你上回趴在人家铺子外头看人吹玻璃，看见打烊。”',
+   '你没跟她说，那天你在等一个人下工。'
+  ]));
+  options.push(act('tellM','摊开手，让妈看看针眼那一枚。',[
+   '她从发髻里拔根簪子，往针眼里一挑，带出一小截红线。',
+   '“穿过线了。她自己在家练过。”',
+   '她把簪子在围裙上擦了两下。“那年她到山外，半夜想家，嚼口酸的问我睡了没。我含粒糖答她。有时候一夜醒三回。”',
+   '“你跟她说啊，往后想断就断。别在外面跟人吵完架，回来又要怨我害她没睡好。”'
+  ]));
+  if(has('tellS'))options.push(act('pledge','替阿蝉问一句。“她想断的时候，你肯还吗？”',[
+   '妈从鞋帮里摸出一张叠了四折的纸，叫你在背面写。',
+   '“阿蝉一开口，梨核立刻还。谁赖账谁把摊子让给对方。”',
+   '你写完，才发现纸的正面是白榆街的摊租收条。九斤家斜对面，卖卤的。她把纸塞进你兜里，在你胸口按了一按。'
+  ]));
+ }else{
+  options.push(act('whyG','“你跟你爹断了，少了什么滋味？”',[
+   '“爹跑的是北坡。那边有种青果，嚼起来像刚下过雨的瓦。”',
+   '“我六岁以后，年年到这个月，等我爹走到北坡，嘴里就开始下雨。”',
+   '他说，明年他想带阿蝉去。自己长这么大，还没见过那种果子。'
+  ]));
+  options.push(act('tellG','把手张开，给他看两枚假核。',[
+   '他停了手。“哪枚是她的？让我猜。她打小就爱在东西上打洞。”',
+   '他猜对了。你姐在他送的第一块肥皂上都钻了个眼，好挂在驮兽脖子上，过河的时候就能省一道工。',
+   '“我就盼着哪天跟她吵了嘴，拎两根冰棒回去赔罪。你妈在那头尝见了，隔天非问我怎么又惹她生气。”',
+   '他递回两枚核。“她真想留，我得听她亲口说。”'
+  ]));
+  if(has('whyM')||has('pledge'))options.push(act('deal','把白榆街要多一家卤摊的事告诉他。',[
+   '“斜对面？下雨天那儿积水。我爹惦记好几年了，价钱没谈拢。”',
+   '他蹲下去，在凳子底下写了几个字。“一早咱家卖肉。下晌你妈拿汤底煮面。汤钱另算。”',
+   '“等会儿帮我把凳子翻过去给她看。我爹要知道我拿婚宴谈生意，得夸我。别给他这个机会。”'
+  ]));
+ }
+ return options.filter(o=>!has(o.id));
+}
+function serve(room){
+ const rank=state.actions.length;
+ const entry=[
+  {
+   sister:['plumS','给阿蝉拣一颗最酸的。',[
+    '她咬破果皮。隔着六桌人，妈的腮帮子往里一收，手立刻摸向兜里。',
+    '“数三下。”你姐说。',
+    '你刚数到二，她就笑了。“花生糖。以前在山外，酸一下问她在不在。她嘴里一甜，我就知道她在。”'
+   ]],
+   mother:['plumM','替妈咬开果蒂，把青梅递给她。',[
+    '“替我看看你姐。”妈咬了一口。你扭头，看见阿蝉伸手去够喜糖，半道改了主意，往嘴里搁了一小撮盐。',
+    '“小时候说好的，我吃酸，她回甜。”妈咂咂嘴。“盐是后来添的。旁边有人，晚点再聊。”'
+   ]],
+   groom:['plumG','把青梅往九斤嘴里一塞。',[
+    '他被酸得眼睛都闭上了。你问怎么不吐。',
+    '“我爹牙坏了七年，见我碰这个就瞪眼。今儿总算敲了核。”',
+    '他端走了整碟。第三颗下肚，他悄悄把碟子送了回来。'
+   ]]
+  },
+  {
+   sister:['soupS','把头锅卤端给阿蝉。',[
+    '你提醒她，妈也尝得见。阿蝉拿勺底蹭了蹭上嘴唇，喝了半口。',
+    '后门那边，妈冲你们竖起三根手指。你上次见她这么激动，是邻居家的鸡下了个方蛋。',
+    '“她还记得这个规矩吗？”阿蝉盯着那半碗汤。“从前她教我，尝人家东西，得闭着眼睛把人家的手艺忘了。”'
+   ],'妈也能尝到。'],
+   mother:['soupM','把给新娘的那盅汤悄悄放到妈跟前。',[
+    '她先喝了一口，又喝一口。',
+    '阿蝉隔着六桌人抬头，冲你指了指自己的嘴。你点点头。她把一只白馒头掰成了两半。',
+    '“给我道喜吧。”妈说，“我尝出来四样。还有一样，尝着像我爹修鞋那屋。”'
+   ],'阿蝉也能尝到。'],
+   groom:['soupG','让九斤把那盅汤撤回去。',[
+    '九斤掀开盖子，嘴凑过去，咕咚一声。',
+    '“我爹说了，先敲核，再给她。你要是看见他，替我作证，我一直看着锅。”',
+    '屋里有人喊着要添汤。他翻过小盅给你看，一滴不剩。'
+   ],'这回谁也学不走他家的卤。']
+  },
+  {
+   sister:['garlicS','问她敢不敢在婚宴上生嚼一瓣蒜。',[
+    '“有赌注吗？”',
+    '你答应替她刷今晚的碗。阿蝉把一整瓣塞进嘴里。妈从矮凳上弹起来，嘴里含着凉水追了半个院子。',
+    '阿蝉笑得眼泪都出来了。“帮我记住这个味儿。以后她要是说我从小就乖，你拿今天的事堵她。”'
+   ]],
+   mother:['garlicM','“妈，先别吃蒜。”',[
+    '妈剥蒜的手停下来。“怎么，跟我分吃梨的那个人，连口蒜都不许我吃啦？”',
+    '“九斤一会儿要亲她。”',
+    '她想了想，把盘子推到长案那头。“那让他也吃。”'
+   ]],
+   groom:['garlicG','给九斤剥一瓣蒜，叫他先吃。',[
+    '“吃完一会儿还怎么亲她？”',
+    '他犹豫着嚼了半瓣，皱了皱眉。桌子那头的阿蝉看见了，把另外半瓣接过去。',
+    '你妈立刻抬头往这边张望。九斤这才明白过来，红了耳朵。'
+   ]]
+  }
+ ][rank][room];
+ return act(...entry);
+}
+// 窗边这场小赌局和席次各走各的，不影响舌头尝到什么。
+function windChoice(where){
+ const low=where==='low';
+ const label=low?'推开下扇窗，让风贴着檐口走。':'把上扇窗支起来，风会往铺子顶上走。';
+ const body=low?[
+  '穿堂风压低了对面幌子上的流苏。小岑吹出来的那只玻璃雀哑了半声，忽然叽叽喳喳叫起来。',
+  '最先飞下来的是只秃尾巴的。它落在玻璃铺的幌子上，十分老练地把头伸进流苏里找小米。',
+  '小岑两手捂住脸。整条街都知道去年那把米是谁撒的了。'
+ ]:[
+  '你顶起窗，屋脊上那只玻璃雀倒着响了一声。前街的裁缝笑得把押钱的帽子扣到了自己头上。',
+  '一只麻雀落在他帽檐上。另一只跟了来。',
+  '小岑喊，“说的是谁家幌子先落鸟。洪师傅，您什么时候把自己挂出去啦？”'
+ ];
+ state.wind={where,label,body,round:state.actions.length};
+ state.log.push({title:'窗外 · 赌雀',label,body});
+ go('window');
+}
+function ceremony(){
+ const body=[
+  '礼婆唱过两家的小名，把锤子交给你。照老规矩，她扭头去看墙。蒙盘的红布下面，哪一枚挨了锤，只有你知道。',
+  '锤柄上还刻着旧年间厨行立的规矩，“各守一家味”。现在连给驮兽钉蹄的也得照办。',
+  '谁收着活核，谁就能随时敲断。另一个人得开口去讨。'
+ ];
+ if(has('askS'))body.push('阿蝉说过，等她自己想好了，她有手。');
+ if(has('pledge'))body.push('你兜里有张摊租收条，背面是妈的保证。');
+ if(has('tellG'))body.push('九斤知道两枚假核的事。他把手放到桌边，等阿蝉亲口跟他说。');
+ if(has('garlicM'))body.push('妈趁大家扭头，往九斤的碗里添了一瓣蒜。');
+ body.push('“小的，手举高些。”礼婆望着墙说，“照你这个敲法，新娘的外婆在后排听不见。”');
+ return body;
+}
+function outcomes(){
+ const pick=[
+  ['break','照规矩，敲碎缠红线的真核。','今天就断。'],
+  ['mother','敲油核，把真核塞回妈的围裙。','留给妈保管。'],
+  ['sister','敲针眼核，把真核滑回阿蝉手心。','留给阿蝉保管。'],
+  ['pass','把红布一角掀给阿蝉，把锤子递过去。','她看得见三枚核。由她落锤。']
+ ];
+ if(has('tellG'))pick.push(['open','把布掀开，让九斤等的那句话有机会说出口。','亲戚们也会看见。']);
+ return pick;
+}
+function strike(id){
+ state.strikeIndex=state.log.length;
+ state.strike=id;
+ // 主动交锤的结果取决于姐姐在席间得到的消息。她不靠玩家的旁白获知别人的话。
+ const offered=has('tellS');
+ const needTime=offered&&soup()&&!has('askS');
+ const ending={
+  break:['响了一声',[
+   '你敲下去。红线还连着，里头已经成了两半。',
+   '阿蝉端起杯子，不看你。她伸手摸了摸兜里的花生糖，像是在等谁先咬一口酸的。',
+   '你跟着看过去。妈在和一个挑担子的男人讨价还价。她要买他的秤。'
+  ],'cut'],
+  mother:['围裙多了个兜',[
+   '油核打滑，你敲了两下。妈拿围裙兜住你递来的东西，立刻把开口缝了起来。',
+   has('pledge')?'“纸收好了吧？”她指指你胸口。“她来要，我就拆。”':'她咬断线头，向新娘席扬了扬下巴。“这下丢不了了。”',
+   '阿蝉伸出来的手，在你空了的掌心里捏了一下。'
+  ],'mother'],
+  sister:['她穿了一回针',[
+   '针眼核碎得很干脆。你把带红线的那一枚揣进她手里。',
+   '阿蝉把它缝进一只小布袋，挂在腰上。她从桌子底下踢了你一下。就像以前一张床上睡，你多占了一寸地方。',
+   has('tellG')?'她贴着九斤的耳朵说了挺长一段话。九斤听完，小声问，“那我爹可不可以认领刚才那一锤？”':'九斤把两只空杯子碰在一起。“往后咱俩偷偷吃什么，谁也管不着了。”'
+  ],'sister'],
+  pass: needTime?['她收回了手',[
+   '她把油核和针眼核拨到一边。锤子在真核上悬了好一会儿。',
+   has('soupM')?'“刚才她喝那盅汤，连我都没问一声。这笔账还没算呢。”':'“刚才我一抬头，看见她比了个三。我还当她夸我呢。她是在数料。”',
+   '她把三枚核连盘端下了桌。“今晚我跟她睡。请外婆把助听筒收一收，明天再敲。”'
+  ],'wait']:['你退了半步',[
+   '礼婆听出脚步声不对，赶紧唱高了半个调。',
+   offered?'阿蝉把针眼核拨开，挑了妈那枚油核，敲得油点子四溅。“她也急着想瞒我。好嘛。”':'阿蝉认出了自己穿过针的那一枚。她用锤子拨了拨剩下那枚油核，抬头望了你一眼。',
+   '她把假核敲了，真核留在手里。然后大声补了一句，“谁要问今天谁拿的锤，叫他来找我。”'
+  ],'sister'],
+  open:['多添一双筷子',[
+   '你扯掉了红布。后排的外婆站在椅子上指挥大家安静。',
+   '“我还想跟我妈合口。”阿蝉对九斤说。“我想自己拿着。什么时候断，我跟她商量。”',
+   '九斤把旁边那把刻了八仙的椅子踢开，去后门搬矮凳。妈跟着来，在他们两口子中间坐了下来。',
+   '礼婆问明早还来不来。妈说来，记得空着肚子。'
+  ],'wait']
+ }[id];
+ state.result=ending[2];
+ const body=ending[1].slice();
+
+ state.log.push({title:ending[0],body});
+ state.phase='after';
+ render();
+}
+function morning(){
+ const status=state.result;
+ const body=[];
+ if(has('deal')){
+  body.push('你把凳子翻了个面。天一亮，妈和九斤就在积水里量摊位。汤底到底按锅算还是按碗算，他们各拎了一个大小很不一样的碗。');
+ }else if(soup()){
+  const salt=status==='cut'?'阿蝉来尝了一勺，走过半条街才想起妈尝不到她嘴里的淡。她只好端着勺子走回去。“妈，盐。”':'妈尝了一勺。隔了半条街，阿蝉的声音飘过来。“还差一样，搁点盐！”';
+  body.push('早上，白榆街多了口卤锅。'+(has('soupM')?'妈试了半宿，最后往锅里丢了一块干橘皮。“可算想起来了。爹补鞋的时候，炉子上总搁着它。”':salt));
+ }else if(has('whyM')){
+  body.push('妈照样去出摊了。她把牌子上“祖传老卤”四个字用一张纸蒙住，写了个“面”。吹玻璃那家刚开门，你等的那个人从里头冲你挥手。');
+ }else if(has('soupG')){
+  body.push('九斤他爹过来问那盅汤的事。九斤板着脸说，他全程看着锅。你们两个谁也没提那只空盅。');
+ }else{
+  body.push('头锅汤昨晚跟着空碟撤了。天亮，九斤他爹把凉透的汤冻切成四块，坐在灶口，一口一块。到底没舍得扔。');
+ }
+ if(state.wind)body.push(state.wind.where==='low'?'玻璃铺的小岑在幌子底下缝了一行小字，“本号今日起只收没吃过早饭的麻雀。”':'裁缝铺门口多了个木头脑袋，戴着洪师傅的旧帽子。小岑特意跑过来，拽你去看。');
+ if(has('garlicS'))body.push('你刷碗刷到早上，指头泡白了。两只甲虫浮在最后一只盆里，活得好好的。');
+ if(status==='cut')body.push('阿蝉独自走到街口，吃下半颗青梅。她等了很久才把另外半颗吃掉。');
+ if(status==='mother')body.push(has('pledge')?'阿蝉来找你拿那张收条。她看了看背面，认真叠好，插在靴筒里。':'阿蝉问你，“昨晚是你替我定的，还是她先开口的？”她耐心等你把事情从头讲完。');
+ if(status==='sister')body.push(state.strike==='pass'?'第二天，真有人来问谁拿的锤。阿蝉正在给一头三条腿的老骡子量腰围，让那人先替她抬着骡子。':'阿蝉在街口试着把核从袋里掏出来，指肚一顶就够得着。她又把它放回去。');
+ if(status==='wait')body.push('礼婆把锤子搁在粥碗边。她一连添了三碗，终于问，“今儿我能看着敲吗？”');
+ if(has('whyG'))body.push('门板上多了一条铅笔画的山路。北坡的果子旁，九斤很郑重地打了个问号。');
+ if(has('tellG')&&state.strike==='mother')body.push('九斤知道活核落到了谁手里，拎着两根冰棒过来。走到后门又折回去，买了第三根。');
+ body.push('妈叫住了正要出门的你。她削开一只合口梨，问你吃不吃。');
+ return body;
+}
+function lastChoice(){
+ const opts=[
+  ['share','接过半只，等她也咬一口。','往后你俩也能尝到彼此嘴里的味道。'],
+  ['alone','“一整个都给我吧。”','把两半都吃掉。'],
+  ['later','把梨放回去，拖张凳子跟她坐一会儿。','先不回答。']
+ ];
+ if(has('plumM')||has('plumS')||has('tellM'))opts.push(['signal','把她的半只递过去，再找一颗青梅。','试一次姐姐小时候的暗号。']);
+ return opts;
+}
+function finish(id){
+ const linked=state.result!=='cut';
+ const ends={
+  share:[ '半只梨',[
+   '你把梨吃完。她把自己的那半只切成小块，细嚼慢咽。你嘴里那点甜，跟着又多留了一会儿。',
+   '她拿起一瓣蒜。你跟她分的那枚新核，躺在门槛上。你说，“妈，先别吃蒜。”',
+   linked?'她还没答，阿蝉的声音就从窗外钻了进来。“妈，早上别吃蒜！”妈把手一摊。“你们俩能不能商量好了，一块儿说？”':'她把蒜放回去。你听见有人在远处喊你的名字，回过头去，嘴里忽然辣得要命。'
+  ]],
+  alone:['一整个',[
+   '她把两半都塞给了你，连核也一并给你。“甭扔。明儿还得用。”',
+   '“做什么？”',
+   '“你表哥成亲。”'
+  ]],
+  later:['太阳刚照到门槛',[
+   '妈说你坐的那条腿短，你说知道。你们两个只好同时往同一边歪。',
+   '她开始讲昨晚那个挑担子的男人。他年轻时上门来过三回，每次你外公都故意不把狗拴好。',
+   '“第三回他带了一条母狗来。”',
+   '你把凳子挪近了一点。'
+  ]],
+  signal:['第二颗糖',[
+   '你们分吃了梨。你咬一口青梅，舌头尖上立刻尝到了花生糖。',
+   linked?'“阿蝉也尝得见我吃的糖。她可没尝见你吃梅。”妈一拍腿，赶紧又添一颗。“这回让她知道，我在跟你说话。”':'你再咬一口，甜味又来了。第三回她说，“你就坐我旁边。有事直接问。”'
+  ]]
+ };
+ const end=ends[id];
+ state.reply=id;
+ state.log.push({title:end[0],body:end[1]});
+ state.phase='end';
+ render();
+}
+function node(tag,cls,txt){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(txt!==undefined)el.textContent=txt;
+ return el;
+}
+function paragraphs(lines,cls='prose'){
+ const block=node('div',cls);
+ lines.forEach(t=>block.append(node('p','',t)));
+ return block;
+}
+function button(title,cls,fn){
+ const b=node('button',cls,title);b.type='button';b.addEventListener('click',fn);return b;
+}
+function updateSide(){
+ const round=state.actions.length;
+ const parts=courses.concat('落锤','第二天');
+ let progress=round;
+ if(state.phase==='feedback')progress--;
+ if(['after','morning','end'].includes(state.phase))progress=state.phase==='after'?3:4;
+ side.replaceChildren();
+ function section(title){
+  const sec=node('section','asect');sec.append(node('h3','',title));side.append(sec);return sec;
+ }
+ const steps=section('喜席');
+ parts.forEach((t,k)=>{
+  const done=k<progress||state.phase==='end',now=k===progress&&!done;
+  const row=node('div','step '+(done?'done':now?'today':''));
+  row.append(node('i'),node('span','',t));
+  if(now) row.append(node('span','doneText','此刻'));
+  if(done&&k<3)row.append(node('span','doneText',names[state.log.filter(x=>x.room)[k].room]));
+  steps.append(row);
+ });
+ const tray=section(state.strike?'散席后':'红布底下');
+ const tags=state.strike?
+  [['红线核',({cut:'已断开',sister:'阿蝉收着',mother:'妈收着',wait:'尚未敲断'})[state.result]],['合口',state.result==='cut'?'母女各尝各的':'母女仍尝得见彼此']]:
+  [['红线核','真的，连着阿蝉和妈'],['油核','妈给的假核'],['针眼核','阿蝉给的假核']];
+ for(const [k,v] of tags){
+  const line=node('div','item');line.append(node('b','',k),node('span','',v));tray.append(line);
+ }
+ const rules=section('谷里的规矩');
+ for (const t of ['两人分吃一只梨，舌头就通了。只传亲口尝的味道，传来的不再往下传。核一碎就断。','成亲当天，各家最小的隔布敲核。怕新人舍不得，旁人都要转过脸去。','同样两个人只能合口一次。换个人分梨，会多一条牵连。','一人吃完的梨，留下的叫哑核。敲起来一样响。'])rules.append(node('p','asideText',t));
+}
+function advance(action){
+ state.actions.push(action.id);
+ state.log.push({room:state.room,title:courses[state.actions.length-1]+' · '+names[state.room],label:action.label,body:action.text});
+ state.phase='feedback';render();
+}
+function go(phase,room=null){state.phase=phase;state.room=room;render()}
+function render(){
+ const phase=state.phase,round=state.actions.length,room=state.room;
+ const recent=state.log.at(-1);
+ story.replaceChildren();
+ let cnt=0;
+ const choices=node('div','choices');
+ function scene(kicker,title,prose,note=''){
+  const heading=node('div','meta');heading.append(node('span','kicker',kicker));
+  if(phase==='room'||phase==='window')heading.append(button('换张桌子 ↩','back',()=>go('hall')));
+  story.append(heading,node('h2','',title),paragraphs(prose));
+  if(note)story.append(node('p','note',note));
+  story.append(choices);
+ }
+ function choice(label,fn,desc='',strong=false){
+  const b=button('','choice'+(strong?' primary':''),fn);
+  const words=node('span','',label);
+  if(desc)words.append(node('small','',desc));
+  b.append(node('span','num',String(++cnt).padStart(2,'0')),words,node('span','arr','→'));
+  b.setAttribute('aria-label',label);choices.append(b);
+ }
+ const dish='第'+['一','二','三'][round]+'道　/　'+courses[round];
+ const tip='可以随意换桌。每道菜只够做一件事。';
+ if(phase==='hall'){
+  const halls=[
+    ['两枚假核',openScene],
+    ['有人提前揭了锅盖',[
+     '按九斤家规矩，这一小盅头锅卤要等敲完核才给新娘喝。你端着托盘，发现有人提前把它端了出来。',
+     '桌那头，妈拿掉了假牙。她尝底料的本事，整条白榆街数第一。',
+     '灶上的帮工伸手过来。你若忙着跟人说话，他就会把汤撤回去。'
+    ]],
+    ['最后一盘蒜',[
+     '礼婆来借你的袖子擦了擦小铜锤。她在后院试敲了一颗核桃，惊起三只麻雀。',
+     soup()?'妈在手背上写着方子，毛笔尖有点抖。':'那盅汤已经不在托盘上了。阿蝉伸筷子找蒜，九斤也在找。',
+     '等这盘蒜撤下去，轮到你了。'
+    ]]
+  ][round];
+  scene(dish,halls[0],halls[1],tip);
+  for(const [id,person] of Object.entries(seats))choice('去找'+person[0]+'　·　'+person[1],()=>go('room',id));
+  if(!state.wind)story.append(button('窗外有人朝你招手　·　过去看看，不耽误吃席 ↗','back',()=>go('window')));
+ }else if(phase==='window'){
+  if(state.wind){
+   scene(dish,'风过白榆街',state.wind.body);
+   choice('回桌边去',()=>go('hall'),'',true);
+  }else{
+   scene('窗外　/　赌雀','小岑指了指窗闩',[
+    '白榆街顺着山缝盖。午后风向一倒，各家幌子上缀的玻璃雀就响。哪家幌子上头一个落了真麻雀，哪家收走一帽子铜钱。',
+    '对过玻璃铺的小岑正蹲在屋脊上。你在铺子外头等过好多个晚上，等的就是这个人。',
+    '小岑用口型比了个“下”。下扇窗正对着玻璃铺的幌子。不过上头有只玻璃雀装反了，你一直想听听它怎么叫。'
+   ],'只能开一扇。吹完这阵风，桌上的菜还热着。');
+   choice('听小岑的，推开下扇窗。',()=>windChoice('low'));
+   choice('支起上扇窗，听听装反的那只。',()=>windChoice('high'));
+   story.append(button('不插手，回席上去','back',()=>go('hall')));
+  }
+ }else if(phase==='room'){
+  scene(dish,seats[room][0]+'　·　'+seats[room][1],roomStory(room),round===2?'做完这件事，就该落锤了。':'选一件事做，做完就上下一道。'+(round===1?'说话时，帮工会撤走卤汤。':''));
+  const opts=[...talk(room),serve(room)];
+  for(const a of opts)choice(a.label,()=>advance(a),a.extra);
+  story.append(button('← 先去别桌看看','back',()=>go('hall')));
+ }else if(phase==='feedback'){
+  scene(recent.title,recent.label,recent.body);
+  choice(round===3?'接过铜锤':'下一道　·　'+courses[round],()=>go(round===3?'ceremony':'hall'),'',true);
+ }else if(phase==='ceremony'){
+  scene('礼成前　/　红布底下','你把手伸进盘子',ceremony());
+  for(const [id,label,desc] of outcomes())choice(label,()=>strike(id),desc);
+ }else if(phase==='after'){
+  scene('散席　/　白榆街',recent.title,recent.body);
+  choice('去看第二天早上',()=>{
+   state.log.push({title:'第二天 · 半只梨',body:morning()});
+   go('morning');
+  },'',true);
+ }else if(phase==='morning'){
+  scene('第二天　/　门槛上','“你吃不吃？”',recent.body);
+  for(const [id,label,desc] of lastChoice())choice(label,()=>finish(id),desc);
+ }else if(phase==='end'){
+  scene('席终　/　苦根谷',recent.title,recent.body,'重试时可以保留三道菜里发生的一切，也可以重新入席。');
+  choice('回到落锤前',()=>{
+   state.log.length=state.strikeIndex;state.strike=null;state.reply=null;delete state.result;go('ceremony');
+  },'保留席间的三次行动。',true);
+  choice('重新入席',start,'从第一道青梅开始。');
+ }
+ updateSide();
+ story.focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+function dialog(title){
+ modal.replaceChildren();
+ const bar=node('div','bar between'),h=node('h3','',title);
+ h.id='dialogTitle';bar.append(h,button('关闭','back',()=>modal.close()));modal.append(bar);
+}
+document.querySelector('#log').onclick=()=>{
+ dialog('席间说过的话');
+ for(const item of state.log){
+  const section=node('section','entry');
+  section.append(node('strong','',item.title));
+  if(item.label)section.append(node('p','',item.label));
+  section.append(paragraphs(item.body,'lines'));modal.append(section);
+ }
+ modal.showModal();modal.scrollTop=0;
+};
+document.querySelector('#reset').onclick=()=>{
+ dialog('重新入席？');
+ modal.append(node('p','note','会清除这次的选择和前文，回到第一道菜。'));
+ const actions=node('div','modal-buttons');
+ actions.append(button('接着玩','back',()=>modal.close()),button('从头开始','choice primary',()=>{modal.close();start()}));
+ modal.append(actions);modal.showModal();modal.scrollTop=0;
+};
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(/^[1-5]$/.test(e.key))story.querySelectorAll('.choice')[Number(e.key)-1]?.click();
+ if(e.key==='Escape'&&['room','window'].includes(state.phase))go('hall');
+});
+start();
+</script>
+</body>
+</html>
